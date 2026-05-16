@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Rayvaanah Realtors</title>
+    <meta name="description" content="End-to-end real estate services in Lucknow: Property Management, Legal Due Diligence, Home Loans, and Interior Design.">
+    <link rel="canonical" href="https://www.rayvaanahrealtors.com/services.html">
+    <link rel="preload" href="css/base.css" as="style">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/bento.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader-screen" aria-hidden="true">
+        <div class="ray-container"><div class="the-ray"></div></div>
+        <div class="text-caps" style="letter-spacing: 0.3em; opacity: 0.7;">Ray to Vast Lands</div>
+    </div>
+    
+    <!-- MODAL -->
+    <div class="modal-overlay" id="query-modal">
+        <div class="glass-card" style="width:90%; max-width:500px; background: #011c16;">
+            <button class="close-modal" aria-label="Close" style="position:absolute; top:1rem; right:1rem; background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">&times;</button>
+            <h3 class="text-gold" style="margin-bottom:1rem; text-align:center;">Service Inquiry</h3>
+            <form action="/api/leads" method="POST">
+                <input type="text" name="name" class="glass-input" placeholder="Your Name" style="margin-bottom:1rem;" required>
+                <input type="tel" name="phone" class="glass-input" placeholder="Phone Number" style="margin-bottom:1rem;" required>
+                <select name="service_type" class="glass-input" style="margin-bottom:1rem;">
+                    <option>Legal Due Diligence</option>
+                    <option>Home Loan</option>
+                    <option>Property Management</option>
+                    <option>Interior Design</option>
+                </select>
+                <button type="submit" class="btn-gold" style="width:100%;">Submit Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <nav class="nav-glass">
+        <a href="index.html" class="nav-logo">Rayvaanah</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="listings.html" class="nav-link">Real Estate</a>
+            <a href="services.html" class="nav-link active">Services</a>
+            <a href="blogs/index.html" class="nav-link">Journal</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <a href="#" class="btn-gold trigger-query">Inquire</a>
+    </nav>
+
+    <header class="section" style="padding-top: 10rem; text-align: center;">
+        <div class="container reveal-up">
+            <span class="text-caps">Beyond Brokerage</span>
+            <h1>The Complete Ecosystem</h1>
+            <p style="opacity: 0.8; margin-top: 1rem;">We support your asset lifecycle from acquisition to management.</p>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="bento-grid">
+            
+            <!-- Service 1 -->
+            <div class="bento-card span-4 reveal-up">
+                <div class="text-gold" style="font-size: 2rem; margin-bottom: 1rem;">
+                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h3>Legal Due Diligence</h3>
+                <p style="opacity: 0.7; font-size: 0.9rem; margin-top: 0.5rem;">
+                    Verification of land titles, registry records (Khata/Khatouni), and LDA approvals. We ensure zero litigation risk.
+                </p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="bento-card span-4 reveal-up">
+                <div class="text-gold" style="font-size: 2rem; margin-bottom: 1rem;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                </div>
+                <h3>Home Loan Assistance</h3>
+                <p style="opacity: 0.7; font-size: 0.9rem; margin-top: 0.5rem;">
+                    Direct tie-ups with HDFC, SBI, and ICICI Bank. Get the lowest interest rates and minimal paperwork.
+                </p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="bento-card span-4 reveal-up">
+                <div class="text-gold" style="font-size: 2rem; margin-bottom: 1rem;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                         <path d="M3 21h18M5 21V7l8-4 8 4v14M8 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3>Property Management</h3>
+                <p style="opacity: 0.7; font-size: 0.9rem; margin-top: 0.5rem;">
+                    For NRI investors: We handle tenant verification, rent collection, and periodic maintenance checks.
+                </p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="bento-card span-6 reveal-up" style="background: radial-gradient(circle at bottom, #064e3b, #011c16);">
+                <div class="bento-content">
+                    <span class="text-caps">Design Studio</span>
+                    <h3>Interior & Architecture</h3>
+                    <p style="opacity: 0.8; margin: 1rem 0;">
+                        Bought a shell? Let us turn it into a home. Our in-house design team creates bespoke interiors for luxury villas.
+                    </p>
+                    <button class="btn-gold trigger-query">View Portfolio</button>
+                </div>
+                 <div style="position: absolute; bottom: 2rem; right: 2rem; width: 60px; height: 60px; opacity: 0.1;">
+                     <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="bento-card span-6 reveal-up">
+                <div class="bento-content">
+                    <span class="text-caps">Consulting</span>
+                    <h3>Portfolio Restructuring</h3>
+                    <p style="opacity: 0.8; margin: 1rem 0;">
+                        Analyze your current real estate holdings. We help you liquidate underperforming assets and reinvest in high-growth zones.
+                    </p>
+                    <button class="btn-gold trigger-query">Audit My Portfolio</button>
+                </div>
+                <div style="position: absolute; bottom: 2rem; right: 2rem; width: 60px; height: 60px; opacity: 0.1;">
+                     <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center; opacity: 0.4;">&copy; 2025 Rayvaanah Realtors.</div>
+    </footer>
+    <script src="js/core.js"></script>
+    <script src="js/forms.js"></script>
+</body>
+</html>

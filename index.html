@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayvaanah Journal | Market Insights & News</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/glass.css">
+    <link rel="stylesheet" href="../css/bento.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+
+    <nav class="nav-glass">
+        <a href="../index.html" class="nav-logo">Rayvaanah</a>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../listings.html" class="nav-link">Real Estate</a>
+            <a href="index.html" class="nav-link active">Journal</a>
+            <a href="../contact.html" class="nav-link">Contact</a>
+        </div>
+        <a href="#" class="btn-gold trigger-query">Subscribe</a>
+    </nav>
+
+    <!-- ... (Header & Blog Grid Logic) ... -->
+    <header class="section" style="padding-top: 10rem; text-align: center;">
+        <div class="container reveal-up">
+            <span class="text-caps">The Journal</span>
+            <h1>Market Intelligence</h1>
+        </div>
+    </header>
+
+    <section class="container">
+        <!-- Featured Article -->
+        <div class="bento-grid" style="margin-bottom: 4rem;">
+            <a href="invest-gomti-nagar-extension-2025.html" class="bento-card span-12 reveal-up" style="min-height: 400px; background: radial-gradient(circle at bottom left, #064e3b, #011c16);">
+                <div class="bento-content">
+                    <span class="text-caps" style="color: var(--white); background: var(--ray-gold); color: black; padding: 0.3rem 1rem; display: inline-block;">Featured Analysis</span>
+                    <h2 style="font-size: clamp(2rem, 4vw, 3.5rem); margin: 1.5rem 0;">Why Gomti Nagar Extension is Lucknow's Gold Mine</h2>
+                    <div style="margin-top: 2rem; font-weight: 700; color: var(--ray-gold);">Read Full Report &rarr;</div>
+                </div>
+            </a>
+        </div>
+        
+        <h3 class="reveal-up" style="margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">Latest Articles</h3>
+        <div class="bento-grid" id="blog-grid"></div>
+    </section>
+
+    <!-- Corrected Footer for Subdirectory -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="../index.html" class="nav-logo">Rayvaanah</a>
+                <p style="margin-top: 1rem; opacity: 0.6; font-size: 0.9rem;">Redefining real estate.</p>
+            </div>
+            <div>
+                <h4>Real Estate</h4>
+                <a href="../listings.html?loc=gomti-nagar" class="footer-link">Gomti Nagar Plots</a>
+                <a href="../listings.html?loc=shaheed-path" class="footer-link">Shaheed Path Commercial</a>
+                <a href="../listings.html?type=villa" class="footer-link">Luxury Villas</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="../about.html" class="footer-link">About Us</a>
+                <a href="../construction.html" class="footer-link">Construction Div</a>
+                <a href="../contact.html" class="footer-link">Contact</a>
+            </div>
+            <div>
+                <h4>Connect</h4>
+                <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">+91 91226 70999</p>
+            </div>
+        </div>
+        <div class="container" style="text-align: center; margin-top: 4rem; opacity: 0.3; font-size: 0.8rem;">
+            &copy; 2025 Rayvaanah Realtors. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- FAB & Modals (Same as index) -->
+    <div class="fab-container">
+        <div class="fab-options">
+            <a href="tel:+919122670999" class="fab-item" style="color:#007bff;">Call Now</a>
+            <a href="https://wa.me/919122670999" class="fab-item" style="color:#25D366;">WhatsApp</a>
+            <button class="fab-item trigger-query">Quick Query</button>
+        </div>
+        <div class="fab-main"><svg width="24" height="24" fill="none" stroke="#011c16" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4 8 4v14M8 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+    </div>
+    
+    <div class="modal-overlay" id="query-modal">
+        <div class="glass-card" style="width:90%; max-width:500px; background: #011c16;">
+            <button class="close-modal">&times;</button>
+            <h3 class="text-gold" style="margin-bottom:1rem; text-align:center;">Subscribe</h3>
+            <form action="/api/leads" method="POST">
+                <input type="email" name="email" class="glass-input" placeholder="Your Email" required>
+                <button type="submit" class="btn-gold" style="width:100%;">Subscribe</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/core.js"></script>
+    <script>
+        // Updated Blog List
+        const blogs = [
+            { title: "Shaheed Path Commercial", date: "Oct 12", category: "Investment", link: "commercial-property-shaheed-path-roi.html" },
+            { title: "Construction Cost in Bihar", date: "Oct 10", category: "Infra", link: "construction-cost-bihar-2025.html" },
+            { title: "LDA vs RERA Plots", date: "Sep 25", category: "Legal", link: "lda-vs-rera-approved-plots.html" },
+            { title: "Mahanagar Luxury", date: "Sep 18", category: "Lifestyle", link: "luxury-living-mahanagar-lucknow.html" },
+            { title: "Sushant Golf City", date: "Oct 20", category: "Analysis", link: "sushant-golf-city-vs-gomti-nagar.html" },
+            { title: "Ayodhya Road Boom", date: "Oct 22", category: "Growth", link: "ayodhya-road-real-estate-boom.html" }
+        ];
+
+        const grid = document.getElementById('blog-grid');
+        blogs.forEach(blog => {
+            const card = document.createElement('a');
+            card.href = blog.link;
+            card.className = 'bento-card span-6 reveal-up';
+            card.innerHTML = `
+                <div style="margin-bottom: 1rem; opacity: 0.6; font-size: 0.8rem; text-transform: uppercase;">${blog.category} • ${blog.date}</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">${blog.title}</h3>
+                <span class="text-gold" style="font-size: 0.9rem;">Read Article &rarr;</span>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

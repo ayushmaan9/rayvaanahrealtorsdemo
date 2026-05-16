@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Rayvaanah</title>
+    <link rel="stylesheet" href="../public/css/base.css">
+    <link rel="stylesheet" href="../public/css/glass.css">
+    <style>
+        body { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            background: radial-gradient(circle at center, #022c22 0%, #000 100%);
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2 style="font-family: 'Cormorant Garamond'; color: var(--ray-gold); margin-bottom: 0.5rem; font-size: 2rem;">Rayvaanah</h2>
+        <p style="opacity: 0.6; margin-bottom: 2rem; font-size: 0.9rem;">Command Center Access</p>
+        
+        <form id="login-form">
+            <input type="email" class="glass-input" placeholder="Admin Email" style="margin-bottom: 1rem;" required>
+            <input type="password" class="glass-input" placeholder="Password" style="margin-bottom: 2rem;" required>
+            <button type="submit" class="btn-gold" style="width: 100%; border-radius: 50px;">Authenticate</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = "Verifying...";
+            
+            // Simulation
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

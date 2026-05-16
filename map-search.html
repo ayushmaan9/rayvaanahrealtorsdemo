@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Search | Rayvaanah</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    
+    <style>
+        body { overflow: hidden; } /* Lock scroll for full app feel */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            height: 100vh;
+            width: 100vw;
+        }
+        .sidebar-list {
+            background: var(--earth-deep);
+            overflow-y: auto;
+            padding: 80px 1rem 2rem 1rem; /* Top padding for Nav */
+            border-right: 1px solid var(--glass-border);
+        }
+        .map-container {
+            background: #111;
+            position: relative;
+        }
+        #map { height: 100%; width: 100%; }
+        
+        .map-card {
+            background: var(--earth-mid);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .map-card:hover { border-color: var(--ray-gold); }
+
+        @media (max-width: 768px) {
+            .split-layout { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+            .sidebar-list { padding-top: 1rem; order: 2; }
+            .map-container { order: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simplified Nav for Map View -->
+    <nav class="nav-glass" style="width: auto; left: 20px; transform: none; max-width: none; right: 20px;">
+        <a href="index.html" class="nav-logo">Rayvaanah</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Exit Map</a>
+        </div>
+        <a href="#" class="btn-gold trigger-query">Filter</a>
+    </nav>
+    
+    <!-- MODAL (Reusable) -->
+    <div class="modal-overlay" id="query-modal" style="position: fixed; inset:0; background:rgba(0,0,0,0.8); z-index:5000; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.4s;">
+        <div class="glass-card" style="width:90%; max-width:500px; background: #011c16;">
+            <button class="close-modal" style="position:absolute; top:1rem; right:1rem; background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">&times;</button>
+            <h3 class="text-gold" style="margin-bottom:1rem; text-align:center;">Property Inquiry</h3>
+            <form action="/api/leads" method="POST">
+                <input type="text" name="name" class="glass-input" placeholder="Your Name" style="margin-bottom:1rem;" required>
+                <input type="tel" name="phone" class="glass-input" placeholder="Phone Number" style="margin-bottom:1rem;" required>
+                <button type="submit" class="btn-gold" style="width:100%;">Submit Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="split-layout">
+        
+        <!-- Sidebar Listings -->
+        <div class="sidebar-list">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Results in View</h2>
+            
+            <!-- Items injected by JS usually, hardcoded for demo -->
+            <div class="map-card" onclick="flyToLoc(26.8500, 80.9499)">
+                <div style="display: flex; justify-content: space-between;">
+                    <h4 style="font-size: 1rem;">Gomti Nagar Ext Plot</h4>
+                    <span class="text-gold">₹1.2 Cr</span>
+                </div>
+                <p style="font-size: 0.8rem; opacity: 0.7;">Sector 4 • 2152 SqFt</p>
+            </div>
+
+            <div class="map-card" onclick="flyToLoc(26.8140, 80.9790)">
+                <div style="display: flex; justify-content: space-between;">
+                    <h4 style="font-size: 1rem;">Shaheed Path Land</h4>
+                    <span class="text-gold">₹2.8 Cr</span>
+                </div>
+                <p style="font-size: 0.8rem; opacity: 0.7;">Main Road • Commercial</p>
+            </div>
+
+            <div class="map-card" onclick="flyToLoc(26.8640, 80.9400)">
+                <div style="display: flex; justify-content: space-between;">
+                    <h4 style="font-size: 1rem;">Mahanagar Villa</h4>
+                    <span class="text-gold">₹4.5 Cr</span>
+                </div>
+                <p style="font-size: 0.8rem; opacity: 0.7;">4 BHK Luxury</p>
+            </div>
+        </div>
+
+        <!-- Map Area -->
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/map-engine.js"></script>
+</body>
+</html>

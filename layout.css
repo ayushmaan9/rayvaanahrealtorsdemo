@@ -1,0 +1,205 @@
+/* /public/css/layout.css
+   Navigation, Footer, and Floating Action Button (FAB)
+*/
+
+/* --- NAVIGATION LINKS --- */
+.nav-logo { 
+    font-family: var(--font-display); 
+    font-size: 1.8rem; font-weight: 700; 
+    color: var(--white); text-decoration: none; 
+    letter-spacing: -0.02em; 
+}
+
+.nav-links { display: flex; gap: 2.5rem; }
+
+.nav-link { 
+    text-transform: uppercase; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; 
+    color: rgba(255,255,255,0.7); text-decoration: none; 
+    position: relative; transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active { color: var(--ray-gold); }
+
+/* Underline Animation */
+.nav-link::after {
+    content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 1px;
+    background: var(--ray-gold); transition: width 0.3s var(--ease-lux);
+}
+.nav-link:hover::after { width: 100%; }
+
+/* --- GOLD BUTTONS --- */
+.btn-gold {
+    background: var(--ray-gold); 
+    color: var(--earth-deep); 
+    border: none;
+    padding: 1rem 2.5rem; 
+    border-radius: var(--radius-pill);
+    font-weight: 700; 
+    text-transform: uppercase; 
+    letter-spacing: 0.1em; 
+    font-size: 0.8rem;
+    cursor: pointer; 
+    transition: all 0.3s var(--ease-lux); 
+    white-space: nowrap; 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-gold::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-gold:hover { 
+    background: var(--white); 
+    color: var(--earth-deep);
+    transform: translateY(-2px); 
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3); 
+}
+.btn-gold:hover::before { left: 100%; }
+
+/* --- FOOTER --- */
+.footer {
+    background: #000; 
+    padding: 6rem 0 2rem; 
+    border-top: 1px solid rgba(255,255,255,0.1); 
+    margin-top: 6rem;
+}
+.footer-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 4rem; 
+}
+.footer h4 { color: var(--ray-gold); margin-bottom: 1.5rem; font-size: 1.1rem; }
+
+.footer-link { 
+    color: rgba(255,255,255,0.5); 
+    text-decoration: none; 
+    display: block; 
+    margin-bottom: 0.8rem; 
+    transition: 0.3s; 
+    font-size: 0.95rem;
+}
+.footer-link:hover { color: var(--ray-gold); transform: translateX(5px); }
+
+/* --- FAB (FLOATING ACTION BUTTON) --- */
+.fab-container { position: fixed; bottom: 30px; right: 30px; z-index: var(--z-fab); }
+
+.fab-main {
+    width: 64px; height: 64px; 
+    background: var(--ray-gold); 
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+    cursor: pointer; 
+    transition: transform 0.3s var(--ease-lux);
+    position: relative;
+    z-index: 2;
+}
+.fab-main svg { width: 28px; height: 28px; stroke: var(--earth-deep); }
+
+.fab-main:hover { transform: scale(1.1) rotate(45deg); }
+
+.fab-options {
+    position: absolute; bottom: 75px; right: 0; 
+    display: flex; flex-direction: column; gap: 12px;
+    align-items: flex-end;
+    opacity: 0; pointer-events: none; 
+    transform: translateY(20px); 
+    transition: all 0.3s var(--ease-lux);
+    z-index: 1;
+}
+
+/* Show options on hover */
+.fab-container:hover .fab-options { 
+    opacity: 1; pointer-events: all; transform: translateY(0); 
+}
+
+.fab-item {
+    background: var(--white); 
+    color: var(--earth-deep); 
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px; 
+    text-decoration: none; 
+    font-weight: 700; font-size: 0.85rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); 
+    display: flex; align-items: center; gap: 10px; 
+    white-space: nowrap;
+    border: none; cursor: pointer;
+    transition: transform 0.2s;
+}
+.fab-item:hover { transform: scale(1.05); }
+
+/* --- MOBILE MENU OVERRIDES --- */
+@media (max-width: 992px) {
+    .nav-links { display: none; } /* Mobile Menu implementation via JS later */
+    .nav-glass { padding: 0 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+/* /public/css/layout.css */
+
+.nav-logo { 
+    font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: -0.02em; 
+}
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-link { 
+    text-transform: uppercase; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); text-decoration: none; position: relative; transition: color 0.3s;
+}
+.nav-link:hover, .nav-link.active { color: var(--ray-gold); }
+.nav-link::after {
+    content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 1px; background: var(--ray-gold); transition: width 0.3s var(--ease-lux);
+}
+.nav-link:hover::after { width: 100%; }
+
+.btn-gold {
+    background: var(--ray-gold); color: var(--earth-deep); border: none; padding: 1rem 2.5rem; border-radius: var(--radius-pill); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; cursor: pointer; transition: all 0.3s var(--ease-lux); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; position: relative; overflow: hidden;
+}
+.btn-gold:hover { background: var(--white); color: var(--earth-deep); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3); }
+
+/* FAB */
+.fab-container { position: fixed; bottom: 30px; right: 30px; z-index: var(--z-fab); }
+.fab-main {
+    width: 64px; height: 64px; background: var(--ray-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); cursor: pointer; transition: transform 0.3s var(--ease-lux), box-shadow 0.3s ease; position: relative; z-index: 2; animation: fabPulse 3s infinite;
+}
+@keyframes fabPulse {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+.fab-main:hover { transform: scale(1.1) rotate(45deg); animation: none; box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4); }
+.fab-main svg { width: 28px; height: 28px; stroke: var(--earth-deep); }
+.fab-badge {
+    position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; font-size: 0.7rem; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--earth-void);
+}
+.fab-options {
+    position: absolute; bottom: 80px; right: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; opacity: 0; pointer-events: none; transform: translateY(20px); transition: all 0.4s var(--ease-lux); z-index: 1;
+}
+.fab-container:hover .fab-options { opacity: 1; pointer-events: all; transform: translateY(0); }
+.fab-item {
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); color: var(--earth-deep); padding: 0.8rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.85rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; white-space: nowrap; border: 1px solid rgba(255,255,255,0.5); cursor: pointer; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.fab-item:hover { transform: scale(1.05) translateX(-5px); background: white; }
+
+/* MODALS */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 5000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s var(--ease-lux); backdrop-filter: blur(5px);
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-overlay .glass-card { transform: scale(0.9); transition: transform 0.4s var(--ease-lux); }
+.modal-overlay.active .glass-card { transform: scale(1); }
+
+/* FOOTER */
+.footer { background: #000; padding: 6rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 6rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4rem; }
+.footer h4 { color: var(--ray-gold); margin-bottom: 1.5rem; font-size: 1.1rem; }
+.footer-link { color: rgba(255,255,255,0.5); text-decoration: none; display: block; margin-bottom: 0.8rem; transition: 0.3s; font-size: 0.95rem; }
+.footer-link:hover { color: var(--ray-gold); transform: translateX(5px); }
+
+@media (max-width: 992px) {
+    .nav-links { display: none; } .nav-glass { padding: 0 1.5rem; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}

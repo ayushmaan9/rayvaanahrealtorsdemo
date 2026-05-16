@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Rayvaanah Realtors | Lucknow Office</title>
+    <link rel="canonical" href="https://www.rayvaanahrealtors.com/contact.html">
+    <link rel="preload" href="css/base.css" as="style">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <div class="loader-screen" aria-hidden="true">
+        <div class="ray-container"><div class="the-ray"></div></div>
+        <div class="text-caps" style="letter-spacing: 0.3em; opacity: 0.7;">Ray to Vast Lands</div>
+    </div>
+
+    <nav class="nav-glass">
+        <a href="index.html" class="nav-logo">Rayvaanah</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="listings.html" class="nav-link">Real Estate</a>
+            <a href="blogs/index.html" class="nav-link">Journal</a>
+            <a href="contact.html" class="nav-link active">Contact</a>
+        </div>
+        <a href="#" class="btn-gold trigger-query">Inquire</a>
+    </nav>
+
+    <!-- ... Content ... -->
+    <header class="section" style="padding-top: 10rem; text-align: center;">
+        <div class="container reveal-up">
+            <span class="text-caps">Get in Touch</span>
+            <h1>Visit Our Private Office</h1>
+        </div>
+    </header>
+
+    <section class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+        <div class="reveal-up">
+            <h3>Headquarters</h3>
+            <p>Cyber Heights, Vibhuti Khand, Lucknow</p>
+        </div>
+        <div class="glass-card reveal-up">
+            <h3>Send a Message</h3>
+            <form action="/api/leads" method="POST">
+                <input type="text" name="name" class="glass-input" placeholder="Full Name" required>
+                <input type="email" name="email" class="glass-input" placeholder="Email" required>
+                <textarea name="message" class="glass-input" rows="4" placeholder="How can we help?"></textarea>
+                <button type="submit" class="btn-gold" style="width: 100%;">SendMessage</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#" class="nav-logo">Rayvaanah</a>
+                <p style="margin-top: 1rem; opacity: 0.6; font-size: 0.9rem;">Redefining real estate.</p>
+            </div>
+            <div>
+                <h4>Real Estate</h4>
+                <a href="listings.html?loc=gomti-nagar" class="footer-link">Gomti Nagar Plots</a>
+                <a href="listings.html?loc=shaheed-path" class="footer-link">Shaheed Path Commercial</a>
+                <a href="listings.html?type=villa" class="footer-link">Luxury Villas</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="about.html" class="footer-link">About Us</a>
+                <a href="construction.html" class="footer-link">Construction Div</a>
+                <a href="contact.html" class="footer-link">Contact</a>
+            </div>
+            <div>
+                <h4>Connect</h4>
+                <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">+91 91226 70999</p>
+            </div>
+        </div>
+        <div class="container" style="text-align: center; margin-top: 4rem; opacity: 0.3; font-size: 0.8rem;">
+            &copy; 2025 Rayvaanah Realtors. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- FAB & Modals -->
+    <div class="fab-container">
+        <div class="fab-options">
+            <a href="tel:+919122670999" class="fab-item" style="color:#007bff;">Call Now</a>
+            <a href="https://wa.me/919122670999" class="fab-item" style="color:#25D366;">WhatsApp</a>
+            <button class="fab-item trigger-query">Quick Query</button>
+        </div>
+        <div class="fab-main"><svg width="24" height="24" fill="none" stroke="#011c16" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4 8 4v14M8 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+    </div>
+    <div class="modal-overlay" id="query-modal">
+        <div class="glass-card" style="width:90%; max-width:500px; background: #011c16;">
+            <button class="close-modal">&times;</button>
+            <h3 class="text-gold" style="margin-bottom:1rem; text-align:center;">General Inquiry</h3>
+            <form action="/api/leads" method="POST">
+                <input type="text" name="name" class="glass-input" placeholder="Your Name" required>
+                <input type="tel" name="phone" class="glass-input" placeholder="Phone Number" required>
+                <button type="submit" class="btn-gold" style="width:100%;">Submit Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/core.js"></script>
+    <script src="js/forms.js"></script>
+</body>
+</html>

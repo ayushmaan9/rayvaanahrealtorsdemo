@@ -1,0 +1,13 @@
+{
+  "properties": [
+    {
+      "id": "p1",
+      "title": "Signature Villa",
+      "price": "4.5 Cr",
+      "location": "Gomti Nagar Ext",
+      "type": "Villa",
+      "image": "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80"
+    }
+  ],
+  "leads": []
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Listings in Lucknow | Rayvaanah Real Estate</title>
+    <link rel="preload" href="css/base.css" as="style">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/bento.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .listings-layout { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; padding-top: 2rem; }
+        .filter-sidebar { position: sticky; top: 120px; height: calc(100vh - 140px); overflow-y: auto; }
+        @media (max-width: 992px) { .listings-layout { grid-template-columns: 1fr; } .filter-sidebar { position: relative; top: 0; height: auto; margin-bottom: 2rem; } }
+    </style>
+</head>
+<body>
+    <div class="loader-screen" aria-hidden="true"><div class="ray-container"><div class="the-ray"></div></div><div class="text-caps">Ray to Vast Lands</div></div>
+    <nav class="nav-glass">
+        <a href="index.html" class="nav-logo">Rayvaanah</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a><a href="listings.html" class="nav-link active">Real Estate</a><a href="construction.html" class="nav-link">Infra</a><a href="blogs/index.html" class="nav-link">Journal</a><a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <a href="#" class="btn-gold trigger-query">Inquire</a>
+    </nav>
+    <header class="section" style="padding-top: 10rem; padding-bottom: 2rem; text-align: center;">
+        <div class="container reveal-up"><span class="text-caps">The Collection</span><h1>Verified Inventory</h1></div>
+    </header>
+    <div class="container listings-layout">
+        <aside class="filter-sidebar reveal-up">
+            <div class="glass-card" style="padding: 1.5rem;"><h3 style="margin-bottom: 1.5rem; color: var(--ray-gold);">Filter Properties</h3><form id="filter-form"><div style="margin-bottom: 1.5rem;"><label class="text-caps">Location</label><select class="glass-input"><option value="">All Locations</option><option value="gomti-nagar">Gomti Nagar</option><option value="shaheed-path">Shaheed Path</option></select></div><button type="submit" class="btn-gold" style="width: 100%;">Apply Filters</button></form></div>
+            <div id="emi-calculator-root"></div>
+        </aside>
+        <main><div class="bento-grid" style="margin-top: 0;"></div></main>
+    </div>
+    <footer class="footer">
+        <div class="container footer-grid"><div><a href="#" class="nav-logo">Rayvaanah</a></div><div><h4>Real Estate</h4><a href="listings.html" class="footer-link">Gomti Nagar</a></div><div><h4>Connect</h4><p style="color: rgba(255,255,255,0.5);">+91 91226 70999</p></div></div>
+        <div class="container" style="text-align: center; margin-top: 4rem; opacity: 0.3; font-size: 0.8rem;">&copy; 2025 Rayvaanah.</div>
+    </footer>
+    <div class="fab-container"><div class="fab-main"><svg width="24" height="24" fill="none" stroke="#011c16" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4 8 4v14M8 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div></div>
+    <div class="modal-overlay" id="query-modal"><div class="glass-card" style="width:90%; max-width:500px; background: #011c16;"><button class="close-modal">&times;</button><h3 class="text-gold" style="margin-bottom:1rem; text-align:center;">Request Callback</h3><form action="/api/leads" method="POST"><input type="text" name="name" class="glass-input" placeholder="Your Name" required><input type="tel" name="phone" class="glass-input" placeholder="Phone Number" required><button type="submit" class="btn-gold" style="width:100%;">Submit Request</button></form></div></div>
+    <script src="js/core.js"></script><script src="js/forms.js"></script><script src="js/listings.js"></script><script src="js/emi-calculator.js"></script>
+</body>
+</html>

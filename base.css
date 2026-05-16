@@ -1,0 +1,92 @@
+/* /public/css/base.css 
+   RAYVAANAH V10 PLATINUM - CORE VARIABLES
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+:root {
+    /* --- THE DIAMOND PALETTE --- */
+    --earth-void:  #010f0c;    /* Deepest Black-Green */
+    --earth-deep:  #02241c;    /* Rich Forest */
+    --earth-mid:   #064e3b;    /* Moss */
+    --earth-light: #0f766e;    /* Teal Highlight */
+
+    --ray-gold:    #D4AF37;    /* Classic Gold */
+    --ray-dark:    #997b1e;    /* Antique Gold */
+    --ray-pale:    #f5e6c4;    /* Champagne */
+    --ray-shimmer: #FFF8E7;    /* Glint */
+
+    --white:       #fcfcfc;
+    --gray-400:    #9ca3af;
+    --black:       #000000;
+    
+    --success:     #10b981;
+    --error:       #ef4444;
+    --glass-border: rgba(212, 175, 55, 0.15);
+    
+    /* --- TYPOGRAPHY --- */
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body:    'Manrope', sans-serif;
+    
+    --text-display: clamp(3.5rem, 5vw + 1rem, 7.5rem); 
+    --text-h1:      clamp(2.5rem, 4vw + 0.5rem, 4.5rem);
+    --text-h2:      clamp(2rem, 3vw, 3.5rem);
+    --text-h3:      clamp(1.5rem, 2vw, 2.5rem);
+    --text-body:    1.05rem;
+    --text-sm:      0.875rem;
+
+    /* --- DIMENSIONS --- */
+    --container-max: 1440px;
+    --header-h:      90px;
+    --radius-pill:   100px;
+    --radius-card:   32px;
+    
+    /* --- EASING --- */
+    --ease-lux:      cubic-bezier(0.16, 1, 0.3, 1); 
+    
+    /* --- LAYERS --- */
+    --z-back: -1; --z-base: 1; --z-nav: 1000; --z-fab: 2000; --z-modal: 5000; --z-loader: 9999;
+}
+
+/* --- RESET --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+body {
+    background-color: var(--earth-void);
+    font-family: var(--font-body);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Cinematic Noise Grain */
+body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: var(--z-modal);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5; mix-blend-mode: overlay;
+}
+
+::selection { background: var(--ray-gold); color: var(--earth-void); }
+
+h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; color: var(--white); letter-spacing: -0.01em; }
+h1 { font-size: var(--text-h1); } h2 { font-size: var(--text-h2); } h3 { font-size: var(--text-h3); }
+p { max-width: 70ch; margin-bottom: 1.5rem; opacity: 0.85; }
+
+.text-gold { color: var(--ray-gold); }
+.text-caps { font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.75rem; font-weight: 700; color: var(--ray-gold); display: block; margin-bottom: 1.2rem; }
+
+.container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 2.5rem; }
+.section { padding: 10rem 0; position: relative; }
+
+.hidden { display: none !important; }
+.desktop-only { display: block; }
+.mobile-only { display: none; }
+
+@media (max-width: 768px) {
+    .container { padding: 0 1.5rem; }
+    .section { padding: 6rem 0; }
+    .desktop-only { display: none; }
+    .mobile-only { display: block; }
+}

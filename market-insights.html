@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucknow Real Estate Market Trends 2025 | Rayvaanah Insights</title>
+    <meta name="description" content="Data-driven analysis of property prices in Gomti Nagar, Shaheed Path, and Ayodhya Road. Historical price trends and future appreciation forecasts.">
+    <link rel="canonical" href="https://www.rayvaanahrealtors.com/market-insights.html">
+    <link rel="preload" href="css/base.css" as="style">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/bento.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader-screen" aria-hidden="true">
+        <div class="ray-container"><div class="the-ray"></div></div>
+        <div class="text-caps" style="letter-spacing: 0.3em; opacity: 0.7;">Ray to Vast Lands</div>
+    </div>
+
+    <nav class="nav-glass">
+        <a href="index.html" class="nav-logo">Rayvaanah</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="listings.html" class="nav-link">Real Estate</a>
+            <a href="market-insights.html" class="nav-link active">Trends</a>
+            <a href="blogs/index.html" class="nav-link">Journal</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <a href="#" class="btn-gold trigger-query">Inquire</a>
+    </nav>
+
+    <!-- QUERY MODAL -->
+    <div class="modal-overlay" id="query-modal">
+        <div class="glass-card" style="width:90%; max-width:500px; background: #011c16;">
+            <button class="close-modal" aria-label="Close" style="position:absolute; top:1rem; right:1rem; background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">&times;</button>
+            <h3 class="text-gold" style="margin-bottom:1rem; text-align:center;">Get Detailed Report</h3>
+            <form action="/api/leads" method="POST">
+                <input type="text" name="name" class="glass-input" placeholder="Your Name" style="margin-bottom:1rem;" required>
+                <input type="email" name="email" class="glass-input" placeholder="Email Address" style="margin-bottom:1rem;" required>
+                <input type="hidden" name="interest" value="market_report">
+                <button type="submit" class="btn-gold" style="width:100%;">Download Report</button>
+            </form>
+        </div>
+    </div>
+
+    <header class="section" style="padding-top: 10rem; text-align: center;">
+        <div class="container reveal-up">
+            <span class="text-caps">Rayvaanah Intelligence</span>
+            <h1>Market Watch: Lucknow 2025</h1>
+            <p style="opacity: 0.8; max-width: 600px; margin: 1rem auto;">
+                We track every transaction, government notification, and infrastructure update to give you the most accurate investment advice.
+            </p>
+        </div>
+    </header>
+
+    <section class="container">
+        <!-- Main Chart -->
+        <div class="glass-card reveal-up" style="margin-bottom: 3rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                <h3>Price Appreciation (₹/Sq.Ft)</h3>
+                <div style="display: flex; gap: 1rem;">
+                    <span style="font-size: 0.8rem;"><span style="color: var(--ray-gold);">●</span> Gomti Nagar</span>
+                    <span style="font-size: 0.8rem;"><span style="color: #0f766e;">●</span> Shaheed Path</span>
+                </div>
+            </div>
+            <!-- Canvas for Chart.js -->
+            <div style="height: 400px; width: 100%;">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Analysis Grid -->
+        <div class="bento-grid">
+            
+            <div class="bento-card span-6 reveal-up">
+                <h3>The "Shaheed Path" Boom</h3>
+                <p style="opacity: 0.8; margin-top: 1rem;">
+                    With the opening of Lulu Mall and the Phoenix Palassio, commercial property rates on Shaheed Path have seen a <strong>18% YoY growth</strong>. It is currently the hottest commercial belt in Uttar Pradesh.
+                </p>
+            </div>
+
+            <div class="bento-card span-6 reveal-up">
+                <h3>Gomti Nagar Extension Saturation</h3>
+                <p style="opacity: 0.8; margin-top: 1rem;">
+                    Sector 1, 4, and 6 are reaching saturation, driving prices up to ₹6,500/sq.ft. Smart investors are now moving towards <strong>Ayodhya Road</strong> and <strong>Kisan Path</strong> for higher multiples.
+                </p>
+            </div>
+
+            <div class="bento-card span-12 reveal-up" style="background: #064e3b;">
+                <div class="bento-content" style="text-align: center;">
+                    <h3>Investment Forecast: Q3 2025</h3>
+                    <p style="opacity: 0.9; margin: 1rem auto; max-width: 600px;">
+                        We predict a 12-15% appreciation in residential plots near the new IT City. Now is the ideal window for entry before the next LDA rate revision.
+                    </p>
+                    <button class="btn-gold trigger-query">Get Investment Report</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center; opacity: 0.4;">&copy; 2025 Rayvaanah Intelligence.</div>
+    </footer>
+
+    <script src="js/core.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rayvaanah Journal | Article</title> <!-- Title updated by JS -->
+    <meta name="description" content="Real Estate Insights">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/glass.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <style>
+        .article-body { font-size: 1.1rem; line-height: 1.8; opacity: 0.9; max-width: 800px; margin: 0 auto; }
+        .article-body h2 { color: var(--ray-gold); margin-top: 3rem; margin-bottom: 1rem; }
+        .article-body p { margin-bottom: 1.5rem; }
+        .article-body ul { margin-bottom: 2rem; padding-left: 2rem; }
+        .article-body li { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-glass">
+        <a href="../index.html" class="nav-logo">Rayvaanah</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">Journal</a>
+        </div>
+        <a href="#" class="btn-gold trigger-query">Inquire</a>
+    </nav>
+
+    <header class="section" style="padding-top: 12rem; text-align: center; background: radial-gradient(circle at center, #064e3b 0%, #011c16 70%);">
+        <div class="container">
+            <span class="text-caps" id="article-category">Market Analysis</span>
+            <h1 id="article-title" style="font-size: clamp(2.5rem, 5vw, 4rem); max-width: 900px; margin: 1rem auto;">Loading Article...</h1>
+            <p id="article-date" style="opacity: 0.6; margin-top: 1rem;">...</p>
+        </div>
+    </header>
+
+    <article class="section container">
+        <div class="article-body" id="article-content">
+            <!-- Content Injected Here -->
+        </div>
+
+        <!-- Dynamic CTA -->
+        <div class="glass-card" style="margin-top: 4rem; text-align: center; border-color: var(--ray-gold);">
+            <h3>Interested in this topic?</h3>
+            <p style="opacity: 0.8; margin: 1rem 0;">Our experts can provide a personalized consultation regarding this area.</p>
+            <button class="btn-gold trigger-query">Speak to an Expert</button>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center; opacity: 0.4;">&copy; 2025 Rayvaanah Realtors.</div>
+    </footer>
+
+    <script src="../js/core.js"></script>
+    <script>
+        // Simulated Database of Articles (In production, fetch from JSON or API)
+        const articlesDB = {
+            "top-5-areas-lucknow": {
+                title: "Top 5 Areas to Invest in Lucknow (2025 Edition)",
+                date: "October 15, 2025",
+                category: "Investment Guide",
+                content: `
+                    <p>Lucknow is witnessing a paradigm shift. The expansion of the city towards the East (Ayodhya Road) and South (Shaheed Path) has opened up new investment corridors.</p>
+                    <h2>1. Gomti Nagar Extension</h2>
+                    <p>With the Ekana Stadium and IT City fully operational, rental yields here have touched 4%. It remains the safest bet for conservative investors.</p>
+                    <h2>2. Kisan Path (Outer Ring Road)</h2>
+                    <p>This is the high-growth zone. Land prices have doubled in the last 3 years, and with the new township announcements, we expect another 40% surge by 2026.</p>
+                    <h2>3. Shaheed Path Commercial Belt</h2>
+                    <p>For those looking at retail spaces, the stretch near Lulu Mall offers the highest footfall in the state.</p>
+                `
+            },
+            "default": {
+                title: "Article Not Found",
+                date: "",
+                category: "Error",
+                content: "<p>The article you are looking for does not exist or has been moved.</p>"
+            }
+        };
+
+        // Load Logic
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get('slug');
+        const data = articlesDB[slug] || articlesDB['default'];
+
+        document.title = `${data.title} | Rayvaanah Journal`;
+        document.getElementById('article-title').innerText = data.title;
+        document.getElementById('article-date').innerText = data.date;
+        document.getElementById('article-category').innerText = data.category;
+        document.getElementById('article-content').innerHTML = data.content;
+    </script>
+</body>
+</html>
